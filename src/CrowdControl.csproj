@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>CrowdControl</AssemblyName>
+    <RootNamespace>CrowdControl</RootNamespace>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>0.1.0</Version>
+    <Title>Crowd Control</Title>
+    <Authors>Winter</Authors>
+    <NoWarn>$(NoWarn);CS1591;CS8618</NoWarn>
+    <ResonitePath Condition="'$(ResonitePath)'==''">E:\Program Files (x86)\Steam\steamapps\common\Resonite</ResonitePath>
+    <!-- Never installs by default. Deploy with: dotnet build src -c Release -p:InstallMod=true -->
+    <InstallMod Condition="'$(InstallMod)'==''">false</InstallMod>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FrooxEngine"><HintPath>$(ResonitePath)\FrooxEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Elements.Core"><HintPath>$(ResonitePath)\Elements.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Elements.Assets"><HintPath>$(ResonitePath)\Elements.Assets.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ProtoFlux.Core"><HintPath>$(ResonitePath)\ProtoFlux.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Renderite.Shared"><HintPath>$(ResonitePath)\Renderite.Shared.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SkyFrost.Base"><HintPath>$(ResonitePath)\SkyFrost.Base.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SkyFrost.Base.Models"><HintPath>$(ResonitePath)\SkyFrost.Base.Models.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ResoniteModLoader"><HintPath>$(ResonitePath)\Libraries\ResoniteModLoader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(ResonitePath)\rml_libs\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="InstallMod" AfterTargets="Build" Condition="'$(InstallMod)'=='true'">
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(ResonitePath)\rml_mods" />
+  </Target>
+</Project>

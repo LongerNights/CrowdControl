@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+*.dll
+
+# Decompiled game code (regenerable with ilspycmd; not ours to redistribute)
+ref/
+
+# Captures from live sessions: contain other users' names and avatars
+perf/
+shots/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local Claude Code state
+.claude/
